@@ -9,7 +9,7 @@ import Foundation
 
 
 
-struct MockRepositories: AuthRepository {
+struct MockAuthRepository: AuthRepository {
     func login(email: String, password: String) async throws -> String {
         try await Task.sleep(for: .seconds(1))
         guard email.contains("@"), password.count >= 6 else {
@@ -21,7 +21,7 @@ struct MockRepositories: AuthRepository {
     
 }
 
-struct MockAccountRepositories: AccountRepository {
+struct MockAccountRepository: AccountRepository {
     func accounts() async throws -> [Account] {
         try await Task.sleep(for: .milliseconds(600))
         return [Account(id: UUID(), name: "Savings ••4821", balance: 184_520),Account(id: UUID(), name: "Current ••9034", balance: 42_310)]
